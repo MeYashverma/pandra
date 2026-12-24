@@ -44,7 +44,9 @@ jobs:
           java-version: "17"
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
 
       - name: Install JavaScript dependencies
         run: npm ci
@@ -58,7 +60,7 @@ jobs:
           const env = eas.build?.preview?.env ?? {};
           for (const [key, value] of Object.entries(env)) {
             if (/^[A-Z_][A-Z0-9_]*$/.test(key) && typeof value === 'string') {
-              fs.appendFileSync(process.env.GITHUB_ENV, key + '=' + value.replace(/\n/g, '') + '\n');
+              fs.appendFileSync(process.env.GITHUB_ENV, key + '=' + value.replace(/\\n/g, '') + '\\n');
             }
           }
           NODE
